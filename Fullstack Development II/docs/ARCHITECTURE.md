@@ -1,6 +1,6 @@
-# Architecture — CS-470 Fullstack Development II (LAFS Web)
+# Architecture — CS-470 Fullstack Development II (Cloud Migration)
 
-- **Interactive Slide Deck:** [View on Personal Site](https://uturuncuayaku.github.io/personal-gitpage-site/decks/lafs-web.html)
+- **Interactive Slide Deck:** [View on Personal Site](https://uturuncuayaku.github.io/personal-gitpage-site/decks/fullstack-development.html)
 - **Source:** `lafs-web/src/` (1,380 LOC) + `lafs-web/sdk/` (2,673 LOC) — 4,053 LOC total
 
 ## Client-to-AWS Serverless Dependency Map
@@ -12,22 +12,4 @@ graph TD
   SDK --> APIGW["AWS API Gateway (us-east-1)"]
   APIGW --> Lambda["AWS Lambda Functions"]
   Lambda --> DDB["Amazon DynamoDB"]
-```
-
-## Resolver-First Request Flow
-
-```mermaid
-sequenceDiagram
-  participant R as Angular Router
-  participant Res as CategoryQuestionsResolver
-  participant Svc as QuestionsService
-  participant API as AWS API Gateway + Lambda
-  participant DB as DynamoDB
-  R->>Res: Navigate to /questions/about/:categorySlug
-  Res->>Svc: getQuestionsByCategory(slug)
-  Svc->>API: GET /Questions?filter={include:answers,where}
-  API->>DB: Query Questions & Answers
-  DB-->>API: Items
-  API-->>Svc: LoopBack-compatible JSON
-  Svc-->>R: Render CategoryQuestionsComponent
 ```
